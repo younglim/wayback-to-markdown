@@ -1,6 +1,3 @@
-Here’s a cleaned-up, generic version of your `README.md` with placeholder domains and paths:
-
-````markdown
 # Web Archive HTML Extraction and Markdown Conversion
 
 This project allows you to fetch archived pages from the [Wayback Machine](https://web.archive.org/), filter URLs, and convert HTML pages to Markdown while preserving semantic structure.  
@@ -22,7 +19,7 @@ This project allows you to fetch archived pages from the [Wayback Machine](https
    Make sure Python is installed:  
    ```bash
    python3 --version
-````
+   ````
 
 2. **Create a virtual environment**
 
@@ -129,9 +126,3 @@ markdown/
 3. Download and convert HTML to Markdown with `loop-extract-html.sh`.
 4. Review Markdown files in `markdown/`.
 
-```
-
-This version is fully generic and removes all references to `dequeuniversity.com` or specific rules.  
-
-If you want, I can also **update all scripts in the README examples** to match this generic placeholder domain consistently. Do you want me to do that?
-```
