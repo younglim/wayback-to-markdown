@@ -8,7 +8,7 @@ set -e
 
 DOMAIN=""
 OUTPUT_FILE="urls_raw.txt"
-MAX_PAGES=1000  # Number of CDX pages to fetch
+MAX_PAGES=100  # Maximum number of CDX pages to fetch
 
 # -------------------------
 # Parse arguments
@@ -44,8 +44,21 @@ fi
 # -------------------------
 for i in $(seq 0 "$MAX_PAGES"); do
     echo "Fetching CDX page $i for $DOMAIN"
-    curl -s "http://web.archive.org/cdx/search/cdx?url=$DOMAIN/*&output=json&fl=original&collapse=urlkey&page=$i" \
-        | jq -r '.[1:] | .[] | .[0]' >> "$OUTPUT_FILE"
+    
+    # Fetch JSON
+    JSON=$(curl -s "http://web.archive.org/cdx/search/cdx?url=$DOMAIN/*&output=json&fl=original&collapse=urlkey&page=$i")
+    
+    # Extract URLs skipping the header row
+    URLS=$(echo "$JSON" | jq -r '.[1:] | .[] | .[0]')
+    
+    # Stop if no URLs returned
+    if [[ -z "$URLS" ]]; then
+        echo "No more URLs found. Stopping at page $i."
+        break
+    fi
+    
+    # Append URLs to output file
+    echo "$URLS" >> "$OUTPUT_FILE"
 done
 
 # Deduplicate the URLs
